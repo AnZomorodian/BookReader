@@ -1,0 +1,20 @@
+{
+  "books": [
+    {
+      "id": "1",
+      "title": "عصیان",
+      "author": "ویکتورهوگو",
+      "coverUrl": "https://images.unsplash.com/photo-1544947950-fa07a98d237f?q=80&w=600&auto=format&fit=crop",
+      "pdfUrl": "/books/sample.pdf",
+      "description": "A beautiful sample book provided for testing the reader.",
+      "totalPages": 300
+    }
+  ],
+  "progress": {
+    "1": {
+      "bookId": "1",
+      "currentPage": 4,
+      "lastRead": "2026-02-25T09:36:09.790Z"
+    }
+  }
+}

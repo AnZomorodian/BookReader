@@ -1,0 +1,120 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Lora:ital,wght@0,400..700;1,400..700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-sans: 'DM Sans', sans-serif;
+    --font-serif: 'Lora', serif;
+
+    /* Warm, minimal reading aesthetic (Cream / Sepia tones) */
+    --background: 40 33% 96%; /* #f7f5f0 - Soft cream */
+    --foreground: 20 15% 20%; /* #3a3532 - Dark warm gray/brown */
+    
+    --card: 40 33% 98%; /* Slightly lighter for cards */
+    --card-foreground: 20 15% 20%;
+    
+    --popover: 40 33% 98%;
+    --popover-foreground: 20 15% 20%;
+    
+    --primary: 15 40% 50%; /* #b3735c - Terracotta / warm accent */
+    --primary-foreground: 40 33% 96%;
+    
+    --secondary: 30 20% 90%; /* Soft beige */
+    --secondary-foreground: 20 15% 20%;
+    
+    --muted: 30 20% 90%;
+    --muted-foreground: 20 10% 45%;
+    
+    --accent: 30 20% 90%;
+    --accent-foreground: 20 15% 20%;
+    
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 40 33% 96%;
+    
+    --border: 30 20% 85%;
+    --input: 30 20% 85%;
+    --ring: 15 40% 50%;
+
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    /* Deep, rich dark mode for nighttime reading */
+    --background: 20 10% 12%; /* #22201f */
+    --foreground: 40 20% 85%; /* #dfdcd7 */
+    
+    --card: 20 10% 14%;
+    --card-foreground: 40 20% 85%;
+    
+    --popover: 20 10% 14%;
+    --popover-foreground: 40 20% 85%;
+    
+    --primary: 15 35% 60%; 
+    --primary-foreground: 20 10% 12%;
+    
+    --secondary: 20 10% 20%;
+    --secondary-foreground: 40 20% 85%;
+    
+    --muted: 20 10% 20%;
+    --muted-foreground: 40 10% 60%;
+    
+    --accent: 20 10% 20%;
+    --accent-foreground: 40 20% 85%;
+    
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 40 20% 85%;
+    
+    --border: 20 10% 20%;
+    --input: 20 10% 20%;
+    --ring: 15 35% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased selection:bg-primary/20 selection:text-primary;
+    font-family: var(--font-sans);
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-serif);
+    @apply tracking-tight;
+  }
+}
+
+/* Custom utility for subtle book-like shadows */
+@layer utilities {
+  .shadow-book {
+    box-shadow: 
+      -4px 0 10px rgba(0, 0, 0, 0.02),
+      4px 8px 24px rgba(0, 0, 0, 0.06),
+      1px 1px 1px rgba(0, 0, 0, 0.02);
+  }
+  
+  .dark .shadow-book {
+    box-shadow: 
+      -4px 0 10px rgba(0, 0, 0, 0.2),
+      4px 8px 24px rgba(0, 0, 0, 0.4),
+      1px 1px 1px rgba(0, 0, 0, 0.2);
+  }
+
+  .glass-panel {
+    @apply bg-background/80 backdrop-blur-md border border-border/50 shadow-sm;
+  }
+}
+
+/* react-pdf custom styles to hide text layer selection weirdness unless actively selecting */
+.react-pdf__Page__textContent {
+  @apply opacity-50 transition-opacity duration-300;
+}
+.react-pdf__Page__textContent:hover {
+  @apply opacity-100;
+}
+.react-pdf__Page__annotations.annotationLayer {
+  @apply hidden; /* Hide annotations for a cleaner reading experience unless needed */
+}
