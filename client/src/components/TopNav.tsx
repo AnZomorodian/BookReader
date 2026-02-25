@@ -23,8 +23,8 @@ export function TopNav() {
           
           <nav className="hidden sm:flex items-center gap-6 text-sm font-medium text-muted-foreground">
             <Link href="/" className="hover:text-foreground transition-colors">Library</Link>
-            <span className="cursor-not-allowed opacity-50">Collections</span>
-            <span className="cursor-not-allowed opacity-50">Settings</span>
+            <Link href="/collections" className="hover:text-foreground transition-colors">Collections</Link>
+            <Link href="/settings" className="hover:text-foreground transition-colors">Settings</Link>
           </nav>
         </div>
       </div>

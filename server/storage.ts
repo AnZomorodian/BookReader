@@ -40,7 +40,7 @@ const DEFAULT_DB: DatabaseSchema = {
 
 const DEFAULT_USER_DB: UserDatabaseSchema = {
   users: [
-    { id: "1", username: "admin", password: "password" }
+    { id: "1", username: "admin", password: "$2b$10$Pj2/nC.yp0duV1/FvWb/l.8HpNOmIcbMPNHb98q3HW1KtRYZkeSh." }
   ]
 };
 
@@ -80,6 +80,7 @@ export interface IStorage {
   getProgress(bookId: string): Promise<UserProgress | undefined>;
   updateProgress(bookId: string, currentPage: number): Promise<UserProgress>;
   getUserByUsername(username: string): Promise<User | undefined>;
+  createUser(user: Omit<User, "id">): Promise<User>;
 }
 
 export class JsonStorage implements IStorage {
@@ -113,6 +114,14 @@ export class JsonStorage implements IStorage {
   async getUserByUsername(username: string): Promise<User | undefined> {
     const db = await readUserDb();
     return db.users.find(u => u.username === username);
+  }
+
+  async createUser(user: Omit<User, "id">): Promise<User> {
+    const db = await readUserDb();
+    const newUser = { ...user, id: (db.users.length + 1).toString() };
+    db.users.push(newUser);
+    await fs.writeFile(USER_DB_PATH, JSON.stringify(db, null, 2), "utf-8");
+    return newUser;
   }
 }
 

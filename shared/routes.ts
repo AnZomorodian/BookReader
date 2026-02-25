@@ -61,6 +61,15 @@ export const api = {
         401: z.object({ message: z.string() }),
       },
     },
+    signup: {
+      method: "POST" as const,
+      path: "/api/auth/signup" as const,
+      input: z.object({ username: z.string(), password: z.string() }),
+      responses: {
+        200: z.object({ user: z.any() }),
+        400: z.object({ message: z.string() }),
+      },
+    },
     me: {
       method: "GET" as const,
       path: "/api/auth/me" as const,

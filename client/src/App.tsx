@@ -7,10 +7,13 @@ import NotFound from "@/pages/not-found";
 import Home from "@/pages/Home";
 import Reader from "@/pages/Reader";
 import Login from "@/pages/Login";
+import Collections from "@/pages/Collections";
+import Settings from "@/pages/Settings";
 import { useQuery } from "@tanstack/react-query";
 import { api } from "@shared/routes";
 import { Loader2 } from "lucide-react";
 import { AnimatePresence } from "framer-motion";
+import { Footer } from "@/components/Footer";
 
 function Router() {
   const { data: user, isLoading } = useQuery({
@@ -36,18 +39,27 @@ function Router() {
   }
 
   return (
-    <AnimatePresence mode="wait">
-      <Switch>
-        <Route path="/login" component={Login} />
-        <Route path="/">
-          {!user ? <Login /> : <Home />}
-        </Route>
-        <Route path="/read/:id">
-          {(params) => (!user ? <Login /> : <Reader />)}
-        </Route>
-        <Route component={NotFound} />
-      </Switch>
-    </AnimatePresence>
+    <div className="flex flex-col min-h-screen">
+      <AnimatePresence mode="wait">
+        <Switch>
+          <Route path="/login" component={Login} />
+          <Route path="/collections">
+            {!user ? <Login /> : <Collections />}
+          </Route>
+          <Route path="/settings">
+            {!user ? <Login /> : <Settings />}
+          </Route>
+          <Route path="/">
+            {!user ? <Login /> : <Home />}
+          </Route>
+          <Route path="/read/:id">
+            {(params) => (!user ? <Login /> : <Reader />)}
+          </Route>
+          <Route component={NotFound} />
+        </Switch>
+      </AnimatePresence>
+      {user && <Footer />}
+    </div>
   );
 }
 
